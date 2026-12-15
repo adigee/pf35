@@ -1,0 +1,13 @@
+{
+  "name": "pf35-dev-tools",
+  "private": true,
+  "description": "Dev-only tooling (DialKit live controls + Vite dev server). Lives under dev/, which .vercelignore keeps out of production.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.js"
+  },
+  "devDependencies": {
+    "dialkit": "^3.0.1",
+    "vite": "^8.4.4"
+  }
+}

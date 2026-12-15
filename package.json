@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "spearhunting:indice": "node scripts/generate-spear-hunting-indice.mjs"
+    "spearhunting:indice": "node scripts/generate-spear-hunting-indice.mjs",
+    "dev:dials": "npm --prefix dev run dev"
   },
   "devDependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
