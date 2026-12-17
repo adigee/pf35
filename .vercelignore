@@ -1,6 +1,10 @@
 # Dev-only tooling — kept in the repo, never shipped to production.
 dev/
 
+# Gallery media sources — tools/gallery.mjs writes the web-ready
+# outputs to /gallery/, which ships; the raw sources never do.
+gallery-src/
+
 # Archived / delisted projects — kept in the repo for reference, never deployed.
 # To resurrect a project, git mv its files back to the repo root (paths inside
 # are left intact so they work again once restored) and re-add it to the

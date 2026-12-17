@@ -1,0 +1,181 @@
+[
+  {
+    "id": "placeholder-4x5",
+    "section": "shipped",
+    "title": "PLACEHOLDER — 4:5 still",
+    "context": "Mobile screen and flow, phone centred on the canvas",
+    "org": "Bounce",
+    "date": "2025-06",
+    "pinned": true,
+    "builtWith": [
+      "Figma"
+    ],
+    "kind": "image",
+    "src": "placeholder-4x5",
+    "tint": "#13211c",
+    "alt": "Placeholder mobile screen on a dark green canvas, showing a list flow with a primary action button",
+    "caseStudy": "lockers-reducing-cancellation.html",
+    "liveUrl": null,
+    "featured": false,
+    "interactive": false,
+    "w": 1440,
+    "h": 1800
+  },
+  {
+    "id": "placeholder-video-4x3",
+    "section": "cooked",
+    "title": "PLACEHOLDER — 4:3 clip",
+    "context": "Desktop fragment: dialog or panel micro-interaction",
+    "org": null,
+    "date": "2026-03",
+    "pinned": false,
+    "builtWith": [
+      "Rive",
+      "Figma"
+    ],
+    "kind": "video",
+    "src": "placeholder-video-4x3",
+    "tint": null,
+    "alt": "Placeholder test clip of a centred dialog on a 4:3 canvas",
+    "caseStudy": null,
+    "liveUrl": null,
+    "featured": false,
+    "interactive": false,
+    "w": 1440,
+    "h": 1080
+  },
+  {
+    "id": "placeholder-1x1",
+    "section": "shipped",
+    "title": "PLACEHOLDER — 1:1 still",
+    "context": "Single component and micro-interaction",
+    "org": "Unbabel",
+    "date": "2026-01",
+    "pinned": false,
+    "builtWith": [
+      "Figma"
+    ],
+    "kind": "image",
+    "src": "placeholder-1x1",
+    "tint": "#1d1830",
+    "alt": "Placeholder settings row with a toggle switch on a purple canvas",
+    "caseStudy": null,
+    "liveUrl": "https://www.unbabel.com",
+    "featured": false,
+    "interactive": false,
+    "w": 1440,
+    "h": 1440
+  },
+  {
+    "id": "placeholder-video-1x1",
+    "section": "cooked",
+    "title": "PLACEHOLDER — 1:1 clip",
+    "context": "Single component loop, testing autoplay",
+    "org": null,
+    "date": "2025-10",
+    "pinned": false,
+    "builtWith": [
+      "Rive"
+    ],
+    "kind": "video",
+    "src": "placeholder-video-1x1",
+    "tint": null,
+    "alt": "Placeholder test clip on a square canvas",
+    "caseStudy": null,
+    "liveUrl": null,
+    "featured": false,
+    "interactive": false,
+    "w": 1440,
+    "h": 1440
+  },
+  {
+    "id": "placeholder-video-16x10",
+    "section": "shipped",
+    "title": "PLACEHOLDER — 16:10 clip",
+    "context": "Full desktop screen and wide flow",
+    "org": "Bounce",
+    "date": "2025-01",
+    "pinned": false,
+    "builtWith": [
+      "Figma"
+    ],
+    "kind": "video",
+    "src": "placeholder-video-16x10",
+    "tint": null,
+    "alt": "Placeholder test clip of a desktop screen on a 16:10 canvas",
+    "caseStudy": null,
+    "liveUrl": "https://www.bounce.com",
+    "featured": false,
+    "interactive": false,
+    "w": 1440,
+    "h": 900
+  },
+  {
+    "id": "placeholder-4x3",
+    "section": "cooked",
+    "title": "PLACEHOLDER — 4:3 still",
+    "context": "Desktop fragment: dialog on the canvas",
+    "org": null,
+    "date": "2024-12",
+    "pinned": false,
+    "builtWith": [
+      "Figma",
+      "Lottie"
+    ],
+    "kind": "image",
+    "src": "placeholder-4x3",
+    "tint": "#141b2b",
+    "alt": "Placeholder cancel dialog on a dark blue canvas",
+    "caseStudy": null,
+    "liveUrl": null,
+    "featured": false,
+    "interactive": false,
+    "w": 1440,
+    "h": 1080
+  },
+  {
+    "id": "placeholder-16x10",
+    "section": "shipped",
+    "title": "PLACEHOLDER — 16:10 still",
+    "context": "Full desktop screen, testing the two-column span",
+    "org": "Bounce",
+    "date": "2024-11",
+    "pinned": false,
+    "builtWith": [
+      "Figma"
+    ],
+    "kind": "image",
+    "src": "placeholder-16x10",
+    "tint": "#221a17",
+    "alt": "Placeholder desktop app window on a warm brown canvas",
+    "caseStudy": null,
+    "liveUrl": "https://www.bounce.com",
+    "featured": true,
+    "interactive": false,
+    "w": 1440,
+    "h": 900
+  },
+  {
+    "id": "placeholder-video-4x5",
+    "section": "cooked",
+    "title": "PLACEHOLDER — 4:5 clip",
+    "context": "Mobile screen loop, testing autoplay",
+    "org": null,
+    "date": "2024-08",
+    "pinned": false,
+    "builtWith": [
+      "Rive",
+      "Figma"
+    ],
+    "kind": "video",
+    "src": "placeholder-video-4x5",
+    "tint": null,
+    "alt": "Placeholder test clip on a tall 4:5 canvas",
+    "caseStudy": null,
+    "liveUrl": null,
+    "featured": false,
+    "interactive": false,
+    "w": 1440,
+    "h": 1800
+  }
+]

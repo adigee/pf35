@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Gujaran — Craft</title>
+  <meta name="description" content="Pieces of UI craft — shipped work and experiments, in motion." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aditya Gujaran — Craft" />
+  <meta property="og:description" content="Pieces of UI craft — shipped work and experiments, in motion." />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <!-- Shared fonts + analytics (Umami, Vercel). head.js also applies
+       the saved theme before first paint. -->
+  <script src="components/head.js"></script>
+  <script src="components/theme.js"></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+
+  <!-- The homepage's left rail, collapsed into a slim top bar
+       with the same links (gallery.css §TOP BAR). -->
+  <header class="g-top">
+    <a class="g-top-name" href="index.html">Aditya Gujaran</a>
+    <nav class="g-top-nav" aria-label="Site navigation">
+      <a href="index.html#work-projects">Work</a>
+      <a href="gallery.html" class="is-active" aria-current="page">Craft</a>
+      <a href="index.html#resume">Resume</a>
+      <a href="index.html#about">About</a>
+    </nav>
+  </header>
+
+  <main class="g-page">
+    <!-- Header: title, filter, pause motion.
+         Defaults (route, labels) live here — one place to change them. -->
+    <div class="g-header">
+      <h1 class="g-title">Craft</h1>
+      <div class="g-controls">
+        <div class="g-filter" id="gallery-filter" role="group" aria-label="Filter pieces">
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="shipped" aria-pressed="false">Shipped</button>
+          <button data-filter="cooked" aria-pressed="false">Cooked</button>
+        </div>
+        <button class="g-pause" id="gallery-pause" aria-pressed="false">
+          <span class="material-symbols-rounded" aria-hidden="true">pause_circle</span>
+          <span class="g-pause-label">Pause motion</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Masonry grid — cards rendered by gallery.js from gallery.json.
+         Native grid-lanes masonry in Safari 26.4+, JS row-span fallback
+         elsewhere (gallery.css §MASONRY GRID). -->
+    <div class="g-grid" id="gallery-grid" aria-live="polite"></div>
+  </main>
+
+  <!-- Detail view. Content is filled per open piece by gallery.js. -->
+  <dialog class="g-detail" id="gallery-detail" aria-label="Piece detail">
+    <div class="g-detail-inner">
+      <div class="g-detail-media"></div>
+      <div class="g-detail-head">
+        <h2 class="g-detail-title"></h2>
+        <span class="g-detail-date"></span>
+      </div>
+      <p class="g-detail-context"></p>
+      <p class="g-detail-org"></p>
+      <div class="g-detail-foot">
+        <span class="g-detail-bw"></span>
+        <div class="g-detail-nav">
+          <button class="btn" data-prev aria-label="Previous piece">←</button>
+          <button class="btn" data-next aria-label="Next piece">→</button>
+          <button class="btn" data-close>Close</button>
+        </div>
+      </div>
+      <a class="g-bar g-detail-link" href="#"></a>
+    </div>
+  </dialog>
+
+</body>
+</html>
