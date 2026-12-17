@@ -59,9 +59,22 @@
           <p class="g-detail-bw"></p>
         </div>
         <div class="g-detail-side">
+          <!-- Next/prev use the DS .panel-cta (text + filled circle arrow,
+               style.css §COMPONENT: Link 1). --back flips the circle to the
+               left for Previous. Arrow keys work too (gallery.js). -->
           <div class="g-detail-nav">
-            <button class="btn" data-prev aria-label="Previous piece">←</button>
-            <button class="btn" data-next aria-label="Next piece">→</button>
+            <button class="panel-cta panel-cta--back" data-prev>
+              Previous project
+              <span class="panel-cta-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><line x1="13" y1="8" x2="3" y2="8"/><polyline points="7 4 3 8 7 12"/></svg>
+              </span>
+            </button>
+            <button class="panel-cta" data-next>
+              Next project
+              <span class="panel-cta-circle" aria-hidden="true">
+                <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
+              </span>
+            </button>
           </div>
         </div>
       </div>

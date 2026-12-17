@@ -221,8 +221,21 @@
   gap: var(--sp-3);
   flex-shrink: 0;
 }
-.g-detail-nav { display: flex; gap: var(--sp-2); }
-/* Reuses the site's .btn pill for prev/next/close */
+.g-detail-nav { display: flex; align-items: center; gap: var(--sp-6); flex-wrap: wrap; }
+/* .panel-cta is written for <a>; reset the <button> chrome */
+.g-detail-nav .panel-cta {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.g-detail-nav .panel-cta:focus-visible .panel-cta-circle {
+  outline: var(--focus-ring-width) solid var(--color-primary);
+  outline-offset: 2px;
+}
+/* Reuses the site's .btn pill for Close */
 .g-detail .btn { font-size: var(--text-xs); padding: 4px 12px; }
 @media (max-width: 768px) {
   .g-detail-inner { padding: var(--sp-3) var(--sp-4) var(--sp-5); }
