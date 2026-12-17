@@ -180,6 +180,7 @@
         links come in step 3 of the spec) ── */
   var openIndex = -1;
   var opener = null;
+  var openerFromKeyboard = false;
 
   function openDetail(entry, fromEl) {
     openIndex = filtered.indexOf(entry);
@@ -208,7 +209,22 @@
 
   function closeDetail() {
     if (DIALOG_EL.open) DIALOG_EL.close();
-    if (opener) { opener.focus(); opener = null; }
+    if (opener) { restoreFocus(opener); opener = null; }
+  }
+
+  /* Restore focus to the card that opened the lightbox. A mouse-opened
+     piece returns silently (no big focus ring — the ring stays for
+     keyboard users, who need it); the suppression clears on the next
+     keydown anywhere, so tabbing brings the ring back. */
+  function restoreFocus(el) {
+    if (!openerFromKeyboard) {
+      el.classList.add('g-no-ring');
+      document.addEventListener('keydown', function clear() {
+        document.querySelectorAll('.g-no-ring').forEach(function (n) { n.classList.remove('g-no-ring'); });
+        document.removeEventListener('keydown', clear);
+      }, { once: true });
+    }
+    el.focus();
   }
 
   function step(delta) {
@@ -221,7 +237,10 @@
     var hit = e.target.closest('.g-hit');
     if (hit) {
       var entry = entries.find(function (x) { return x.id === hit.dataset.open; });
-      if (entry) openDetail(entry, hit);
+      if (entry) {
+        openerFromKeyboard = e.detail === 0;   // keyboard-triggered clicks report detail 0
+        openDetail(entry, hit);
+      }
     }
   });
 
@@ -233,7 +252,7 @@
 
   DIALOG_EL.addEventListener('close', function () {
     DIALOG_EL.querySelector('video') && DIALOG_EL.querySelector('video').pause();
-    if (opener) { opener.focus(); opener = null; }
+    if (opener) { restoreFocus(opener); opener = null; }
   });
 
   document.addEventListener('keydown', function (e) {

@@ -122,6 +122,9 @@
   outline: var(--focus-ring-width) solid var(--color-primary);
   outline-offset: 2px;
 }
+/* Returning focus after a pointer-opened lightbox closes: restore
+   focus silently (screen readers still land here) — no big ring. */
+.g-hit.g-no-ring:focus-visible { outline: none; }
 .g-card-head {
   display: flex;
   align-items: baseline;
