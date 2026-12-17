@@ -73,16 +73,6 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  function linkFor(entry) {
-    if (entry.caseStudy) {
-      return { label: 'Read case study →', href: entry.caseStudy, type: 'case-study' };
-    }
-    if (entry.liveUrl) {
-      return { label: 'View production ↗', href: entry.liveUrl, type: 'production' };
-    }
-    return null;
-  }
-
   /* ── card rendering ── */
   function cardHTML(entry) {
     var classes = ['g-item'];
@@ -91,7 +81,6 @@
     var tintStyle = entry.tint
       ? ' style="--card-tint:' + escapeAttr(entry.tint) + '"'
       : '';
-    var link = linkFor(entry);
     /* Landing grid is a pure masonry wall — cards only. Links and
        built-with live in the lightbox instead. */
     return '<article class="' + classes.join(' ') + '" data-id="' + escapeAttr(entry.id) + '"' + tintStyle + '>' +
@@ -195,7 +184,6 @@
   function openDetail(entry, fromEl) {
     openIndex = filtered.indexOf(entry);
     opener = fromEl;
-    var link = linkFor(entry);
     if (entry.tint) {
       DIALOG_EL.style.setProperty('--card-tint', entry.tint);
       DIALOG_EL.setAttribute('data-tinted', '');
@@ -211,18 +199,6 @@
       (entry.org ? entry.org + ' · ' : '') + entry.section.charAt(0).toUpperCase() + entry.section.slice(1);
     DIALOG_EL.querySelector('.g-detail-bw').textContent =
       entry.builtWith && entry.builtWith.length ? 'Built with ' + entry.builtWith.join(' · ') : '';
-    var bar = DIALOG_EL.querySelector('.g-detail-link');
-    if (link) {
-      bar.hidden = false;
-      bar.textContent = link.label;
-      bar.href = link.href;
-      bar.dataset.linkType = link.type;
-      bar.dataset.id = entry.id;
-      if (link.type === 'production') { bar.target = '_blank'; bar.rel = 'noopener noreferrer'; }
-      else { bar.removeAttribute('target'); bar.removeAttribute('rel'); }
-    } else {
-      bar.hidden = true;
-    }
     DIALOG_EL.showModal();
     if (!paused) {
       var v = DIALOG_EL.querySelector('video');
@@ -253,10 +229,6 @@
     if (e.target.closest('[data-close]')) closeDetail();
     if (e.target.closest('[data-prev]')) step(-1);
     if (e.target.closest('[data-next]')) step(1);
-    var bar = e.target.closest('.g-detail-link');
-    if (bar && !bar.hidden) {
-      track('gallery-link', { id: bar.dataset.id, type: bar.dataset.linkType });
-    }
   });
 
   DIALOG_EL.addEventListener('close', function () {
