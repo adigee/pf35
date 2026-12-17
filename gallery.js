@@ -235,7 +235,13 @@
     openIndex = filtered.indexOf(entry);
     opener = fromEl;
     var link = linkFor(entry);
-    DIALOG_EL.querySelector('.g-detail-media').style.setProperty('--card-tint', entry.tint || 'var(--color-surface-2)');
+    if (entry.tint) {
+      DIALOG_EL.style.setProperty('--card-tint', entry.tint);
+      DIALOG_EL.setAttribute('data-tinted', '');
+    } else {
+      DIALOG_EL.style.removeProperty('--card-tint');
+      DIALOG_EL.removeAttribute('data-tinted');
+    }
     DIALOG_EL.querySelector('.g-detail-media').innerHTML = mediaHTML(entry, 'lg');
     DIALOG_EL.querySelector('.g-detail-title').textContent = entry.title;
     DIALOG_EL.querySelector('.g-detail-date').textContent = monthName(entry.date);
@@ -288,7 +294,6 @@
   });
 
   DIALOG_EL.addEventListener('click', function (e) {
-    if (e.target === DIALOG_EL) closeDetail();   /* backdrop click */
     if (e.target.closest('[data-close]')) closeDetail();
     if (e.target.closest('[data-prev]')) step(-1);
     if (e.target.closest('[data-next]')) step(1);

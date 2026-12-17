@@ -266,62 +266,109 @@
   color: var(--color-text-muted);
 }
 
-/* ── DETAIL VIEW (dialog) ── */
+/* ── DETAIL VIEW (full-screen lightbox) ──
+   The whole viewport is the lightbox; its background is the
+   piece's tint, so the media floats on the same surface as the
+   card. Info + controls sit along the bottom, Close top-right. */
 .g-detail {
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  background: var(--color-surface);
+  border: 0;
+  border-radius: 0;
+  background: var(--card-tint, var(--color-bg));
   color: var(--color-text);
   padding: 0;
-  max-width: min(1080px, 92vw);
-  max-height: 92vh;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
   overflow: hidden;
 }
 .g-detail::backdrop {
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.85);
 }
 .g-detail-inner {
+  height: 100%;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
-  padding: var(--sp-6);
-  overflow: auto;
+  padding: var(--sp-4) var(--sp-8) var(--sp-6);
 }
+.g-detail-top {
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+/* Media fills the lightbox between the bars; keeps its aspect via
+   object-fit: contain, so nothing is cropped. */
 .g-detail-media {
-  border-radius: 12px;
-  overflow: hidden;
+  flex: 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--card-tint, var(--color-surface-2));
 }
 .g-detail-media video,
 .g-detail-media img {
   display: block;
   max-width: 100%;
-  max-height: 62vh;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.g-detail-info {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  padding-top: var(--sp-4);
 }
 .g-detail-head {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
   gap: var(--sp-3);
 }
 .g-detail-title { font-size: var(--text-lg); font-weight: 700; letter-spacing: var(--tracking-snug); }
 .g-detail-date { font-size: var(--text-xs); letter-spacing: var(--tracking-wide); color: var(--color-text-muted); }
-.g-detail-context { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-medium); }
+.g-detail-context { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-medium); max-width: 52ch; }
 .g-detail-org { font-size: var(--text-xs); color: var(--color-text-muted); }
-.g-detail-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
-  flex-wrap: wrap;
-}
 .g-detail-bw { font-size: var(--text-2xs); letter-spacing: var(--tracking-wide); color: var(--color-text-muted); }
+/* Tinted lightbox: text must stay light regardless of theme */
+.g-detail-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
 .g-detail-nav { display: flex; gap: var(--sp-2); }
 /* Reuses the site's .btn pill for prev/next/close */
 .g-detail .btn { font-size: var(--text-xs); padding: 4px 12px; }
+/* Tinted lightbox: text must stay light regardless of theme */
+.g-detail[data-tinted] { color: rgba(248, 246, 238, 0.92); }
+.g-detail[data-tinted] .g-detail-date,
+.g-detail[data-tinted] .g-detail-context,
+.g-detail[data-tinted] .g-detail-org,
+.g-detail[data-tinted] .g-detail-bw { color: rgba(248, 246, 238, 0.55); }
+.g-detail[data-tinted] .g-bar {
+  background: rgba(248, 246, 238, 0.08);
+  border-color: rgba(248, 246, 238, 0.2);
+  color: rgba(248, 246, 238, 0.8);
+}
+.g-detail[data-tinted] .btn {
+  background: rgba(248, 246, 238, 0.14);
+  border-color: rgba(248, 246, 238, 0.3);
+  color: rgba(248, 246, 238, 0.9);
+}
+.g-detail[data-tinted] .btn:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
 @media (max-width: 768px) {
-  .g-detail { max-width: 100vw; width: 100vw; max-height: 100vh; height: 100vh; border-radius: 0; border: 0; }
+  .g-detail-inner { padding: var(--sp-3) var(--sp-4) var(--sp-5); }
+  .g-detail-info { flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+  .g-detail-side { align-items: flex-start; }
+  .g-detail-title { font-size: var(--text-base); }
+  .g-detail-context { display: none; }   /* keep the mobile lightbox focused on the media */
 }

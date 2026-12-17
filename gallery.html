@@ -56,25 +56,31 @@
     <div class="g-grid" id="gallery-grid" aria-live="polite"></div>
   </main>
 
-  <!-- Detail view. Content is filled per open piece by gallery.js. -->
+  <!-- Full-screen lightbox. Content is filled per open piece by gallery.js. -->
   <dialog class="g-detail" id="gallery-detail" aria-label="Piece detail">
     <div class="g-detail-inner">
-      <div class="g-detail-media"></div>
-      <div class="g-detail-head">
-        <h2 class="g-detail-title"></h2>
-        <span class="g-detail-date"></span>
+      <div class="g-detail-top">
+        <button class="btn" data-close>Close ✕</button>
       </div>
-      <p class="g-detail-context"></p>
-      <p class="g-detail-org"></p>
-      <div class="g-detail-foot">
-        <span class="g-detail-bw"></span>
-        <div class="g-detail-nav">
-          <button class="btn" data-prev aria-label="Previous piece">←</button>
-          <button class="btn" data-next aria-label="Next piece">→</button>
-          <button class="btn" data-close>Close</button>
+      <div class="g-detail-media"></div>
+      <div class="g-detail-info">
+        <div class="g-detail-text">
+          <div class="g-detail-head">
+            <h2 class="g-detail-title"></h2>
+            <span class="g-detail-date"></span>
+          </div>
+          <p class="g-detail-context"></p>
+          <p class="g-detail-org"></p>
+          <p class="g-detail-bw"></p>
+        </div>
+        <div class="g-detail-side">
+          <a class="g-bar g-detail-link" href="#"></a>
+          <div class="g-detail-nav">
+            <button class="btn" data-prev aria-label="Previous piece">←</button>
+            <button class="btn" data-next aria-label="Next piece">→</button>
+          </div>
         </div>
       </div>
-      <a class="g-bar g-detail-link" href="#"></a>
     </div>
   </dialog>
 
