@@ -1,5 +1,71 @@
 [
   {
+    "id": "lockers-pudo",
+    "section": "shipped",
+    "title": "Locker PUDO flow",
+    "context": "Pick-up / drop-off flow for Bounce smart lockers",
+    "org": "Bounce",
+    "date": "2025-06",
+    "pinned": true,
+    "builtWith": [
+      "Figma"
+    ],
+    "kind": "image",
+    "src": "lockers-pudo",
+    "tint": "#1d1225",
+    "alt": "Bounce lockers pick-up flow, showing a locker door and unlock interaction",
+    "caseStudy": "lockers-reducing-cancellation.html",
+    "liveUrl": null,
+    "featured": false,
+    "interactive": false,
+    "w": 2520,
+    "h": 1880
+  },
+  {
+    "id": "decision-module",
+    "section": "shipped",
+    "title": "Decision module",
+    "context": "Linguistic QA decision module for Unbabel's translation pipeline",
+    "org": "Unbabel",
+    "date": "2024-09",
+    "pinned": false,
+    "builtWith": [
+      "Figma"
+    ],
+    "kind": "image",
+    "src": "decision-module",
+    "tint": "#0f1d1a",
+    "alt": "Unbabel decision module interface on a dark green canvas",
+    "caseStudy": "decision-module.html",
+    "liveUrl": null,
+    "featured": false,
+    "interactive": false,
+    "w": 2520,
+    "h": 1880
+  },
+  {
+    "id": "trq-dad",
+    "section": "shipped",
+    "title": "TRQ DAD",
+    "context": "Service design journey work for Cocoon Experience",
+    "org": "Cocoon",
+    "date": "2023-05",
+    "pinned": false,
+    "builtWith": [
+      "Figma"
+    ],
+    "kind": "image",
+    "src": "trq-dad",
+    "tint": "#121a25",
+    "alt": "TRQ DAD project visual on a dark blue canvas",
+    "caseStudy": "trq-dad.html",
+    "liveUrl": null,
+    "featured": false,
+    "interactive": false,
+    "w": 2520,
+    "h": 1880
+  },
+  {
     "id": "placeholder-video-4x5",
     "section": "cooked",
     "title": "PLACEHOLDER — 4:5 clip",
@@ -258,7 +324,7 @@
     "context": "Single component and micro-interaction",
     "org": "Bounce",
     "date": "2025-06",
-    "pinned": true,
+    "pinned": false,
     "builtWith": [
       "Figma"
     ],
