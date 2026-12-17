@@ -90,10 +90,11 @@
 @media (min-width: 768px) { .g-grid { --cols: 3; } }
 @media (min-width: 1440px) { .g-grid { --cols: 4; } }
 
-/* Featured pieces span 2 columns — ignored on 2-column mobile */
-@media (min-width: 768px) {
-  .g-item.is-featured { grid-column: span 2; }
-}
+/* Featured spans were removed: a 2-column-spanning card must align to
+   the taller of its two columns, which punches a hole in the shorter
+   one (grid-lanes doesn't backtrack around spans). Single-column
+   placement always fills the shortest column, so the wall stays tight.
+   The `featured` flag stays in gallery.json for later use. */
 
 /* ── CARD ── */
 .g-item { display: flex; flex-direction: column; min-width: 0; }

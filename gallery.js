@@ -76,7 +76,7 @@
   /* ── card rendering ── */
   function cardHTML(entry) {
     var classes = ['g-item'];
-    if (entry.featured) classes.push('is-featured');
+    /* featured spans disabled — see gallery.css; flag kept in data */
     if (entry.tint) classes.push('is-tinted');
     var tintStyle = entry.tint
       ? ' style="--card-tint:' + escapeAttr(entry.tint) + '"'
