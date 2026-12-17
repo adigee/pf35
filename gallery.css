@@ -74,25 +74,25 @@
    placement always fills the shortest column, so the wall stays tight.
    The `featured` flag stays in gallery.json for later use. */
 
-/* ── CARD ── */
+/* ── CARD ──
+   Full-bleed: the media IS the card — no surface, no border, no
+   padding. Title/date float over the media's top corners (light
+   text + soft shadow; sources are exported on dark canvases). */
 .g-item { display: flex; flex-direction: column; min-width: 0; }
 .g-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
   border-radius: 16px;
-  padding: 14px;
+  overflow: hidden;
   flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-/* The clickable surface: header + media. A <button> so Enter opens
-   the detail view and the focus ring shows in the accent colour. */
+/* The clickable surface: overlay header + media. A <button> so Enter
+   opens the lightbox and the focus ring shows in the accent colour. */
 .g-hit {
   all: unset;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
+  display: block;
+  position: relative;
   cursor: pointer;
   border-radius: 16px;
   min-width: 0;
@@ -105,34 +105,42 @@
    focus silently (screen readers still land here) — no big ring. */
 .g-hit.g-no-ring:focus-visible { outline: none; }
 .g-card-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--sp-2);
-  padding: 2px 2px 0;
+  padding: 12px 14px;
+  pointer-events: none;
 }
 .g-card-title {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-text);
+  color: #F8F6EE;
   line-height: var(--leading-snug);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 .g-card-date {
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-wide);
-  color: var(--color-text-muted);
+  color: rgba(248, 246, 238, 0.65);
   flex-shrink: 0;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 
 /* Media box — reserves space with aspect-ratio from the data,
    so there is no layout shift while it loads. */
 .g-media {
   width: 100%;
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
   display: flex;
   align-items: center;
