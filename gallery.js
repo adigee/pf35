@@ -104,15 +104,8 @@
       ? ' style="--card-tint:' + escapeAttr(entry.tint) + '"'
       : '';
     var link = linkFor(entry);
-    var bar = link
-      ? '<a class="g-bar" href="' + escapeAttr(link.href) + '" data-link-type="' + link.type +
-        '" data-id="' + escapeAttr(entry.id) + '"' +
-        (link.type === 'production' ? ' target="_blank" rel="noopener noreferrer"' : '') +
-        '>' + link.label + '</a>'
-      : '';
-    var foot = !entry.caseStudy && !entry.liveUrl && entry.builtWith && entry.builtWith.length
-      ? '<p class="g-foot">' + entry.builtWith.map(escapeText).join(' · ') + '</p>'
-      : '';
+    /* Landing grid is a pure masonry wall — cards only. Links and
+       built-with live in the lightbox instead. */
     return '<article class="' + classes.join(' ') + '" data-id="' + escapeAttr(entry.id) + '"' + tintStyle + '>' +
       '<div class="g-card">' +
         '<button class="g-hit" data-open="' + escapeAttr(entry.id) + '" aria-haspopup="dialog">' +
@@ -125,7 +118,6 @@
           '</div>' +
         '</button>' +
       '</div>' +
-      bar + foot +
     '</article>';
   }
 
@@ -285,11 +277,6 @@
     if (hit) {
       var entry = entries.find(function (x) { return x.id === hit.dataset.open; });
       if (entry) openDetail(entry, hit);
-      return;
-    }
-    var bar = e.target.closest('.g-bar');
-    if (bar) {
-      track('gallery-link', { id: bar.dataset.id, type: bar.dataset.linkType });
     }
   });
 
