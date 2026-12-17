@@ -76,14 +76,11 @@
   /* ── card rendering ── */
   function cardHTML(entry) {
     var classes = ['g-item'];
-    /* featured spans disabled — see gallery.css; flag kept in data */
-    if (entry.tint) classes.push('is-tinted');
-    var tintStyle = entry.tint
-      ? ' style="--card-tint:' + escapeAttr(entry.tint) + '"'
-      : '';
+    /* Per-entry tints are not rendered — every card uses the theme's
+       default surface (--color-surface). The tint stays in gallery.json. */
     /* Landing grid is a pure masonry wall — cards only. Links and
        built-with live in the lightbox instead. */
-    return '<article class="' + classes.join(' ') + '" data-id="' + escapeAttr(entry.id) + '"' + tintStyle + '>' +
+    return '<article class="' + classes.join(' ') + '" data-id="' + escapeAttr(entry.id) + '">' +
       '<div class="g-card">' +
         '<button class="g-hit" data-open="' + escapeAttr(entry.id) + '" aria-haspopup="dialog">' +
           '<header class="g-card-head">' +
@@ -185,13 +182,6 @@
   function openDetail(entry, fromEl) {
     openIndex = filtered.indexOf(entry);
     opener = fromEl;
-    if (entry.tint) {
-      DIALOG_EL.style.setProperty('--card-tint', entry.tint);
-      DIALOG_EL.setAttribute('data-tinted', '');
-    } else {
-      DIALOG_EL.style.removeProperty('--card-tint');
-      DIALOG_EL.removeAttribute('data-tinted');
-    }
     DIALOG_EL.querySelector('.g-detail-media').innerHTML = mediaHTML(entry, 'lg');
     DIALOG_EL.querySelector('.g-detail-title').textContent = entry.title;
     DIALOG_EL.querySelector('.g-detail-date').textContent = monthName(entry.date);
