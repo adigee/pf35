@@ -101,33 +101,59 @@
     afterRender();
   }
 
-  /* ── masonry fallback (non grid-lanes browsers) ── */
+  /* ── masonry fallback (non grid-lanes browsers) ──
+     Shortest-column packer: each card goes into the currently
+     shortest column, absolute-positioned at pixel-exact 12px gaps.
+     Heights are deterministic — full-bleed media with a known
+     aspect-ratio — so no measuring or load-waiting is needed.
+     Safari 26.4+ uses native grid-lanes instead (CSS above). */
   var masonryActive = false;
   var resizeObserver = null;
+  var lastPackedWidth = -1;
 
   function initMasonry() {
     if (CSS.supports && CSS.supports('display', 'grid-lanes')) return;   // native
     masonryActive = true;
-    resizeObserver = new ResizeObserver(function (changes) {
-      changes.forEach(function (c) { sizeItem(c.target); });
-    });
-    layoutMasonry();
+    if (!resizeObserver) {
+      resizeObserver = new ResizeObserver(function () {
+        if (GRID_EL.clientWidth !== lastPackedWidth) packColumns();
+      });
+      resizeObserver.observe(GRID_EL);
+    }
+    packColumns();
   }
 
-  function layoutMasonry() {
-    if (!masonryActive) return;
+  function packColumns() {
+    var GAP = 12;
+    var width = GRID_EL.clientWidth;
+    if (!width) return;
+    lastPackedWidth = width;
+    /* column count from the CSS grid's own resolved template */
+    var cols = getComputedStyle(GRID_EL).gridTemplateColumns.split(' ').filter(Boolean).length;
+    var colWidth = (width - GAP * (cols - 1)) / cols;
+    var colHeights = [];
+    for (var i = 0; i < cols; i++) colHeights.push(0);
+
     GRID_EL.querySelectorAll('.g-item').forEach(function (item) {
-      sizeItem(item);
-      resizeObserver.observe(item);
+      var entry = null;
+      for (var j = 0; j < entries.length; j++) {
+        if (entries[j].id === item.dataset.id) { entry = entries[j]; break; }
+      }
+      if (!entry) return;
+      var h = Math.round(colWidth * entry.h / entry.w);
+      /* shortest column, leftmost on ties */
+      var c = 0;
+      for (var k = 1; k < cols; k++) {
+        if (colHeights[k] < colHeights[c] - 0.5) c = k;
+      }
+      item.style.position = 'absolute';
+      item.style.left = Math.round(c * (colWidth + GAP)) + 'px';
+      item.style.top = colHeights[c] + 'px';
+      item.style.width = colWidth + 'px';
+      item.style.gridRowEnd = '';
+      colHeights[c] += h;
     });
-  }
-
-  function sizeItem(item) {
-    var ROW = 4, GAP = 12;
-    var h = item.getBoundingClientRect().height;
-    /* span enough 4px rows + gaps to cover the card's real height */
-    var span = Math.max(1, Math.ceil((h + GAP) / (ROW + GAP)));
-    item.style.gridRowEnd = 'span ' + span;
+    GRID_EL.style.height = Math.max.apply(null, colHeights) + 'px';
   }
 
   function afterRender() {

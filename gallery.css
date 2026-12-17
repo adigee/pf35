@@ -60,11 +60,11 @@
   align-items: start;
 }
 @supports (display: grid-lanes) {
-  .g-grid { display: grid-lanes; }
+  .g-grid { display: grid-lanes; }   /* native masonry, exact gaps */
 }
-@supports not (display: grid-lanes) {
-  .g-grid { grid-auto-rows: 4px; }   /* JS adds grid-row-end: span N per card */
-}
+/* Non-grid-lanes browsers: gallery.js runs a shortest-column packer
+   (absolute positioning, pixel-exact 12px gaps). */
+.g-grid { position: relative; }
 @media (min-width: 768px) { .g-grid { --cols: 3; } }
 @media (min-width: 1440px) { .g-grid { --cols: 4; } }
 

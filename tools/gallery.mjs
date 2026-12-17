@@ -124,7 +124,15 @@ for (const entry of entries) {
   const outputs = expected.map(f => path.join(OUT_DIR, f));
 
   if (await isFresh(found, outputs)) {
-    console.log(`· ${id}: outputs are current, skipping`);
+    /* Outputs are current, but make sure the entry still carries its
+       dimensions (a hand-edited gallery.json may not have them). */
+    if (!entry.w || !entry.h) {
+      const dims = await readDimensions(found);
+      entry.w = dims.w; entry.h = dims.h;
+      console.log(`· ${id}: outputs are current; backfilled missing w/h (${dims.w}×${dims.h})`);
+    } else {
+      console.log(`· ${id}: outputs are current, skipping`);
+    }
     continue;
   }
   didWork = true;

@@ -84,7 +84,9 @@
     "caseStudy": null,
     "liveUrl": null,
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 1800
   },
   {
     "id": "placeholder-1x1-2",
@@ -193,7 +195,9 @@
     "caseStudy": null,
     "liveUrl": "https://www.bounce.com",
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 900
   },
   {
     "id": "placeholder-1x1-3",
@@ -213,7 +217,9 @@
     "caseStudy": null,
     "liveUrl": null,
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 1440
   },
   {
     "id": "placeholder-4x5",
@@ -233,7 +239,9 @@
     "caseStudy": null,
     "liveUrl": "https://www.bounce.com",
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 1800
   },
   {
     "id": "placeholder-4x3-3",
@@ -253,7 +261,9 @@
     "caseStudy": null,
     "liveUrl": null,
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 1080
   },
   {
     "id": "placeholder-16x10",
@@ -274,7 +284,9 @@
     "caseStudy": null,
     "liveUrl": null,
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 900
   },
   {
     "id": "placeholder-video-1x1",
@@ -294,7 +306,9 @@
     "caseStudy": null,
     "liveUrl": null,
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 1440
   },
   {
     "id": "placeholder-4x5-3",
@@ -315,7 +329,9 @@
     "caseStudy": null,
     "liveUrl": null,
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 1800
   },
   {
     "id": "placeholder-1x1",
@@ -335,7 +351,9 @@
     "caseStudy": "lockers-reducing-cancellation.html",
     "liveUrl": null,
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 1440
   },
   {
     "id": "placeholder-4x3-2",
@@ -355,7 +373,9 @@
     "caseStudy": "lockers-reducing-cancellation.html",
     "liveUrl": null,
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 1080
   },
   {
     "id": "placeholder-video-4x3",
@@ -376,7 +396,9 @@
     "caseStudy": null,
     "liveUrl": null,
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 1080
   },
   {
     "id": "placeholder-16x10-2",
@@ -396,6 +418,8 @@
     "caseStudy": null,
     "liveUrl": "https://www.bounce.com",
     "featured": false,
-    "interactive": false
+    "interactive": false,
+    "w": 1440,
+    "h": 900
   }
 ]
