@@ -20,19 +20,15 @@
 </head>
 <body>
 
-  <!-- The homepage's left rail, collapsed into a slim top bar
-       with the same links (gallery.css §TOP BAR). -->
-  <header class="g-top">
-    <a class="g-top-name" href="index.html">Aditya Gujaran</a>
-    <nav class="g-top-nav" aria-label="Site navigation">
-      <a href="index.html#work-projects">Work</a>
-      <a href="gallery.html" class="is-active" aria-current="page">Craft</a>
-      <a href="index.html#resume">Resume</a>
-      <a href="index.html#about">About</a>
-    </nav>
-  </header>
-
   <main class="g-page">
+    <!-- Back to home — same DS pattern as the case-study pages'
+         left-rail back link (.b-label-link + arrow, case-study.css
+         §.cs-rail-back). -->
+    <a class="g-back b-label-link" href="index.html">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="13" y1="8" x2="3" y2="8"/><polyline points="7 4 3 8 7 12"/></svg>
+      Back to home
+    </a>
+
     <!-- Header. (Filter and pause-motion controls were removed at the
          owner's request — the grid is one undivided wall.) -->
     <div class="g-header">

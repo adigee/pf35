@@ -5,45 +5,23 @@
    light/dark theme set by components/head.js.
 ───────────────────────────────────────── */
 
-/* ── TOP BAR — the homepage's left rail collapsed
-      into a slim bar with the same links ── */
-.g-top {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-  padding: var(--sp-3) var(--sp-8);
-  display: flex;
+/* ── BACK TO HOME — mirrors the case-study pages' back link
+      (.cs-rail-back in case-study.css); type comes from
+      style.css's .b-label-link. ── */
+.g-back {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-4);
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-8);
 }
-.g-top-name {
-  font-weight: 700;
-  font-size: var(--text-sm);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--color-text);
-  text-decoration: none;
-}
-.g-top-nav {
-  display: flex;
-  gap: var(--sp-5);
-}
-.g-top-nav a {
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  text-decoration: none;
-  transition: color 120ms ease;
-}
-.g-top-nav a:hover { color: var(--color-primary); }
-.g-top-nav a.is-active { color: var(--color-text); }
-@media (max-width: 480px) {
-  .g-top { padding: var(--sp-3) var(--sp-4); }
-  .g-top-nav { gap: var(--sp-4); }
+.g-back svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ── PAGE SHELL ── */
