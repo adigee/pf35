@@ -151,9 +151,11 @@
       item.style.top = colHeights[c] + 'px';
       item.style.width = colWidth + 'px';
       item.style.gridRowEnd = '';
-      colHeights[c] += h;
+      /* include the 12px gap after every card, so the next one (in any
+         column) starts a uniform gap below; trimmed off the container */
+      colHeights[c] += h + GAP;
     });
-    GRID_EL.style.height = Math.max.apply(null, colHeights) + 'px';
+    GRID_EL.style.height = (Math.max.apply(null, colHeights) - GAP) + 'px';
   }
 
   function afterRender() {
