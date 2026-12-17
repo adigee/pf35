@@ -7,16 +7,11 @@
   'use strict';
 
   var GRID_EL = document.getElementById('gallery-grid');
-  var FILTER_EL = document.getElementById('gallery-filter');
-  var PAUSE_EL = document.getElementById('gallery-pause');
   var DIALOG_EL = document.getElementById('gallery-detail');
 
-  var MOTION_KEY = 'gallery-motion-paused';
-  var FILTERS = ['all', 'shipped', 'cooked'];
-
   var entries = [];
-  var filtered = [];
-  var paused = false;          // pause-motion toggle state
+  var filtered = [];           /* kept for the lightbox prev/next list */
+  var paused = false;          /* true when motion must stay off (reduced motion) */
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── Umami (guarded — see components/analytics.js for the site's
@@ -27,13 +22,6 @@
         window.umami.track(name, data);
       }
     } catch (e) { /* blocked — ignore */ }
-  }
-
-  function store(key, value) {
-    try {
-      if (value === undefined) return localStorage.getItem(key);
-      localStorage.setItem(key, value);
-    } catch (e) { return null; }
   }
 
   /* ── helpers ── */
@@ -122,20 +110,9 @@
   }
 
   function render() {
+    filtered = entries.slice();
     GRID_EL.innerHTML = filtered.map(cardHTML).join('');
     afterRender();
-  }
-
-  function applyFilter(next, options) {
-    var f = FILTERS.indexOf(next) > -1 ? next : 'all';
-    filtered = f === 'all' ? entries.slice() : entries.filter(function (e) { return e.section === f; });
-    FILTER_EL.querySelectorAll('button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.filter === f));
-    });
-    var url = f === 'all' ? location.pathname : location.pathname + '?f=' + f;
-    try { history.replaceState(null, '', url); } catch (e) {}
-    if (!(options && options.silent)) track('gallery-filter', { filter: f });
-    render();
   }
 
   /* ── masonry fallback (non grid-lanes browsers) ── */
@@ -172,7 +149,10 @@
     applyMotionState();
   }
 
-  /* ── motion: pause toggle + reduced motion ── */
+  /* ── motion: reduced motion only ──
+     The pause-motion toggle was removed at the owner's request.
+     prefers-reduced-motion still pauses every video on load; they
+     play on hover or focus and pause on leave. */
   function setVideos(play) {
     GRID_EL.querySelectorAll('video').forEach(function (v) {
       if (play) { v.play().catch(function () {}); }
@@ -182,18 +162,7 @@
 
   function applyMotionState() {
     setVideos(!paused);
-    PAUSE_EL.setAttribute('aria-pressed', String(paused));
-    PAUSE_EL.querySelector('.g-pause-label').textContent =
-      paused ? 'Motion paused' : 'Pause motion';
-    PAUSE_EL.querySelector('.material-symbols-rounded').textContent =
-      paused ? 'play_circle' : 'pause_circle';
   }
-
-  PAUSE_EL.addEventListener('click', function () {
-    paused = !paused;
-    store(MOTION_KEY, paused ? '1' : '0');
-    applyMotionState();
-  });
 
   /* Reduced motion: start paused; play on hover or focus, pause on leave. */
   if (reducedMotion) {
@@ -301,12 +270,6 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
   });
 
-  /* ── filter buttons ── */
-  FILTER_EL.addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-filter]');
-    if (b) applyFilter(b.dataset.filter);
-  });
-
   /* ── boot ── */
   fetch('gallery.json')
     .then(function (r) { return r.json(); })
@@ -314,10 +277,8 @@
       entries = order(data.filter(function (e) {
         return e.kind === 'video' || e.kind === 'image';   // rive/live stay unrendered in v1
       }));
-      var params = new URLSearchParams(location.search);
-      var initial = FILTERS.indexOf(params.get('f')) > -1 ? params.get('f') : 'all';
-      paused = reducedMotion || store(MOTION_KEY) === '1';
-      applyFilter(initial, { silent: true });
+      paused = reducedMotion;
+      render();
     })
     .catch(function (err) {
       GRID_EL.innerHTML = '<p style="color:var(--color-text-muted)">Gallery data failed to load.</p>';

@@ -33,21 +33,10 @@
   </header>
 
   <main class="g-page">
-    <!-- Header: title, filter, pause motion.
-         Defaults (route, labels) live here — one place to change them. -->
+    <!-- Header. (Filter and pause-motion controls were removed at the
+         owner's request — the grid is one undivided wall.) -->
     <div class="g-header">
       <h1 class="g-title">A visual collection of work that I have shipped</h1>
-      <div class="g-controls">
-        <div class="g-filter" id="gallery-filter" role="group" aria-label="Filter pieces">
-          <button data-filter="all" aria-pressed="true">All</button>
-          <button data-filter="shipped" aria-pressed="false">Shipped</button>
-          <button data-filter="cooked" aria-pressed="false">Cooked</button>
-        </div>
-        <button class="g-pause" id="gallery-pause" aria-pressed="false">
-          <span class="material-symbols-rounded" aria-hidden="true">pause_circle</span>
-          <span class="g-pause-label">Pause motion</span>
-        </button>
-      </div>
     </div>
 
     <!-- Masonry grid — cards rendered by gallery.js from gallery.json.
